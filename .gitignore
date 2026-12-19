@@ -28,3 +28,8 @@ interfaces/web/.vscode/
 /interfaces/web/templates/main2.html
 /demo.log
 /tools/temp.csv
+/mypythonenv
+/mypyenv/
+/mypythonenv-old2/
+/interfaces/web/static/js/main.js.old
+/interfaces/web/templates/doc (نسخ).html
