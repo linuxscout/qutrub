@@ -1,0 +1,30 @@
+
+name: Website Availability Check
+
+on:
+  schedule:
+    # Every Sunday at 08:00 UTC
+    - cron: "0 8 * * 0"
+  workflow_dispatch:
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check Qutrub website
+        run: |
+          URL="https://qutrub.arabeyes.org"
+
+          STATUS=$(curl -L -s -o /dev/null \
+            -w "%{http_code}" \
+            --max-time 30 "$URL")
+
+          echo "HTTP Status: $STATUS"
+
+          if [ "$STATUS" -lt 200 ] || [ "$STATUS" -ge 400 ]; then
+            echo "::error::Qutrub website is DOWN (HTTP $STATUS)"
+            exit 1
+          fi
+
+          echo "Qutrub website is UP"
